@@ -1,0 +1,31 @@
+package main
+
+import (
+	"log"
+	"net/http"
+	"time"
+
+	"github.com/prathibha97/ecommerce-api/internal/user"
+)
+
+func main() {
+
+	userRepo := user.NewMemoryRepository()
+	userSvc := user.NewService(userRepo)
+	userHandler := user.NewHandler(userSvc)
+
+	mux := http.NewServeMux()
+	userHandler.RegisterRoutes(mux)
+
+	svr := &http.Server{
+		Addr:              ":8080",
+		Handler:           mux,
+		ReadHeaderTimeout: 5 * time.Second,
+	}
+
+	log.Println("Server is listening")
+
+	if err := svr.ListenAndServe(); err != nil {
+		log.Fatal("Server failed to start", "error", err)
+	}
+}
