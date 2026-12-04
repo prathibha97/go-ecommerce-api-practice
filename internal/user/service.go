@@ -45,3 +45,16 @@ func (s *Service) List(ctx context.Context) ([]User, error) {
 func (s *Service) Delete(ctx context.Context, id string) error {
 	return s.repo.Delete(ctx, id)
 }
+
+func (s *Service) Update(ctx context.Context, id string, payload UpdateUserRequest) (User, error) {
+	if string(payload.Name) == "" {
+		return User{}, ErrNameRequired
+	}
+
+	updatedUser, err := s.repo.Update(ctx, id, payload)
+	if err != nil {
+		return User{}, fmt.Errorf("create user: %w", err)
+	}
+
+	return updatedUser, nil
+}
