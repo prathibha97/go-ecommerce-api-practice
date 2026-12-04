@@ -22,6 +22,7 @@ func (h *Handler) RegisterRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("POST /users", h.create)
 	mux.HandleFunc("GET /users/{id}", h.get)
 	mux.HandleFunc("DELETE /users/{id}", h.delete)
+	mux.HandleFunc("PUT /users/{id}", h.update)
 }
 
 func (h *Handler) list(w http.ResponseWriter, r *http.Request) {
@@ -79,4 +80,25 @@ func (h *Handler) delete(w http.ResponseWriter, r *http.Request) {
 	}
 
 	httpx.JSON(w, http.StatusOK, nil)
+}
+
+func (h *Handler) update(w http.ResponseWriter, r *http.Request) {
+	var req UpdateUserRequest
+
+	ctx := r.Context()
+	id := r.PathValue("id")
+
+	err := json.NewDecoder(r.Body).Decode(&req)
+	if err != nil {
+		http.Error(w, "Invalid JSON", http.StatusBadRequest)
+		return
+	}
+
+	user, err := h.svc.Update(ctx, id, req)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	httpx.JSON(w, http.StatusOK, user)
+
 }

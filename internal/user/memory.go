@@ -60,3 +60,16 @@ func (r *MemoryRepository) Delete(c context.Context, id string) error {
 	delete(r.users, u.ID)
 	return nil
 }
+
+func (r *MemoryRepository) Update(c context.Context, id string, p UpdateUserRequest) (User, error) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+
+	u, ok := r.users[id]
+	if !ok {
+		return User{}, ErrNotFound
+	}
+	u.Name = p.Name
+	r.users[id] = u
+	return u, nil
+}
