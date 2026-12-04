@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"time"
 
+	"github.com/prathibha97/ecommerce-api/internal/order"
 	"github.com/prathibha97/ecommerce-api/internal/user"
 )
 
@@ -14,8 +15,13 @@ func main() {
 	userSvc := user.NewService(userRepo)
 	userHandler := user.NewHandler(userSvc)
 
+	orderRepo := order.NewMemoryRepository()
+	orderSvc := order.NewService(orderRepo)
+	orderHandler := order.NewHandler(orderSvc)
+
 	mux := http.NewServeMux()
 	userHandler.RegisterRoutes(mux)
+	orderHandler.RegisterRoutes(mux)
 
 	svr := &http.Server{
 		Addr:              ":8080",
