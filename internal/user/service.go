@@ -41,3 +41,7 @@ func (s *Service) Create(ctx context.Context, payload CreateUserRequest) (User, 
 func (s *Service) List(ctx context.Context) ([]User, error) {
 	return s.repo.List(ctx)
 }
+
+func (s *Service) Delete(ctx context.Context, id string) error {
+	return s.repo.Delete(ctx, id)
+}
