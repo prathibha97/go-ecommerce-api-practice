@@ -34,7 +34,7 @@ func (s *Service) Create(ctx context.Context, payload Order) (Order, error) {
 		ID:     newOrderId,
 		UserID: payload.UserID,
 	}
-	if err := s.repo.Create(ctx, payload); err != nil {
+	if err := s.repo.Create(ctx, newOrder); err != nil {
 		return Order{}, fmt.Errorf("create order: %w", err)
 	}
 	return newOrder, nil
