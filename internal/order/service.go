@@ -3,6 +3,7 @@ package order
 import (
 	"context"
 	"fmt"
+	"time"
 	"uuid"
 )
 
@@ -31,8 +32,10 @@ func (s *Service) Create(ctx context.Context, payload Order) (Order, error) {
 
 	newOrderId := uuid.New().String()
 	newOrder := Order{
-		ID:     newOrderId,
-		UserID: payload.UserID,
+		ID:        newOrderId,
+		UserID:    payload.UserID,
+		Status:    StuatusPending,
+		Createdat: time.Now().UTC(),
 	}
 	if err := s.repo.Create(ctx, newOrder); err != nil {
 		return Order{}, fmt.Errorf("create order: %w", err)
