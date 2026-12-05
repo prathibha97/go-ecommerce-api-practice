@@ -1,15 +1,19 @@
 package main
 
 import (
+	"context"
 	"log"
 	"net/http"
 	"time"
 
 	"github.com/prathibha97/ecommerce-api/internal/order"
+	"github.com/prathibha97/ecommerce-api/internal/product"
 	"github.com/prathibha97/ecommerce-api/internal/user"
 )
 
 func main() {
+
+	ctx := context.Background()
 
 	userRepo := user.NewMemoryRepository()
 	userSvc := user.NewService(userRepo)
@@ -19,10 +23,19 @@ func main() {
 	orderSvc := order.NewService(orderRepo)
 	orderHandler := order.NewHandler(orderSvc)
 
+	productRepo := product.NewMemoryRepository()
+	productSvc := product.NewService(productRepo)
+	productHandler := product.NewHandler(productSvc)
+
 	mux := http.NewServeMux()
-	
+
 	userHandler.RegisterRoutes(mux)
 	orderHandler.RegisterRoutes(mux)
+	productHandler.RegisterRoutes(mux)
+
+	if err := product.Seed(ctx, productRepo); err != nil {
+		log.Fatal(err)
+	}
 
 	svr := &http.Server{
 		Addr:              ":8080",
