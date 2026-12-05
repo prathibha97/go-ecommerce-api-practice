@@ -20,6 +20,7 @@ func main() {
 	orderHandler := order.NewHandler(orderSvc)
 
 	mux := http.NewServeMux()
+	
 	userHandler.RegisterRoutes(mux)
 	orderHandler.RegisterRoutes(mux)
 
