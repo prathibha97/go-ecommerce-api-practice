@@ -1,7 +1,6 @@
 package order
 
 import (
-	"encoding/json"
 	"net/http"
 
 	"github.com/prathibha97/ecommerce-api/internal/platform/httpx"
@@ -27,7 +26,7 @@ func (h *Handler) list(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	orders, err := h.svc.List(ctx)
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
+		httpx.WriteError(w, r, err)
 		return
 	}
 	httpx.JSON(w, http.StatusOK, orders)
@@ -39,7 +38,7 @@ func (h *Handler) get(w http.ResponseWriter, r *http.Request) {
 	order, err := h.svc.Get(ctx, id)
 
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
+		httpx.WriteError(w, r, err)
 		return
 	}
 
@@ -49,13 +48,12 @@ func (h *Handler) get(w http.ResponseWriter, r *http.Request) {
 func (h *Handler) create(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	var payload OrderCreatePayload
-	if err := json.NewDecoder(r.Body).Decode(&payload); err != nil {
-		http.Error(w, err.Error(), http.StatusBadRequest)
+	if !httpx.Decode(w, r, &payload) {
 		return
 	}
 	newOrder, err := h.svc.Create(ctx, payload)
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
+		httpx.WriteError(w, r, err)
 		return
 	}
 	httpx.JSON(w, http.StatusCreated, newOrder)

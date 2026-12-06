@@ -1,7 +1,7 @@
 package product
 
 import (
-	"errors"
+	"github.com/prathibha97/ecommerce-api/internal/apperror"
 	"time"
 )
 
@@ -14,6 +14,7 @@ type Product struct {
 }
 
 var (
-	ErrProductNotFound = errors.New("product not found")
-	ErrOutOfStock      = errors.New("not enough stocks")
+	ErrInvalidProduct  = apperror.New(apperror.Invalid, "name is required; price and stock must be non-negative")
+	ErrProductNotFound = apperror.New(apperror.NotFound, "product not found")
+	ErrOutOfStock      = apperror.New(apperror.Conflict, "not enough stocks")
 )

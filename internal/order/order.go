@@ -1,16 +1,16 @@
 package order
 
 import (
-	"errors"
+	"github.com/prathibha97/ecommerce-api/internal/apperror"
 	"time"
 )
 
 var (
-	ErrNotFound        = errors.New("order not found")
-	ErrProductNotFound = errors.New("product not found")
-	ErrUserIdRequired  = errors.New("userId is required")
-	ErrItemsRequired	 = errors.New("items are required")
-	ErrInvalidQuantity	= errors.New("quantity must be greater than 0")
+	ErrNotFound        = apperror.New(apperror.NotFound, "order not found")
+	ErrProductNotFound = apperror.New(apperror.NotFound, "product not found")
+	ErrUserIdRequired  = apperror.New(apperror.Invalid, "userId is required")
+	ErrItemsRequired   = apperror.New(apperror.Invalid, "items are required")
+	ErrInvalidQuantity = apperror.New(apperror.Invalid, "quantity must be greater than 0")
 )
 
 type Status string
@@ -41,6 +41,6 @@ type OrderItem struct {
 	ProductId  string    `json:"productId"`
 	OrderId    string    `json:"orderId"`
 	PriceCents int       `json:"price"`
-	Quantity  int    `json:"quantity"`
+	Quantity   int       `json:"quantity"`
 	CreatedAt  time.Time `json:"createdAt"`
 }

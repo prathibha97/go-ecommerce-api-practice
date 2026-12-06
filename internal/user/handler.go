@@ -1,7 +1,6 @@
 package user
 
 import (
-	"encoding/json"
 	"net/http"
 
 	"github.com/prathibha97/ecommerce-api/internal/platform/httpx"
@@ -29,7 +28,7 @@ func (h *Handler) list(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	users, err := h.svc.List(ctx)
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
+		httpx.WriteError(w, r, err)
 		return
 	}
 	httpx.JSON(w, http.StatusOK, users)
@@ -42,7 +41,7 @@ func (h *Handler) get(w http.ResponseWriter, r *http.Request) {
 	user, err := h.svc.Get(ctx, id)
 
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
+		httpx.WriteError(w, r, err)
 		return
 	}
 
@@ -53,9 +52,7 @@ func (h *Handler) create(w http.ResponseWriter, r *http.Request) {
 
 	var req CreateUserRequest
 
-	err := json.NewDecoder(r.Body).Decode(&req)
-	if err != nil {
-		http.Error(w, "Invalid JSON", http.StatusBadRequest)
+	if !httpx.Decode(w, r, &req) {
 		return
 	}
 
@@ -63,7 +60,7 @@ func (h *Handler) create(w http.ResponseWriter, r *http.Request) {
 
 	user, err := h.svc.Create(ctx, req)
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
+		httpx.WriteError(w, r, err)
 		return
 	}
 	httpx.JSON(w, http.StatusCreated, user)
@@ -75,7 +72,7 @@ func (h *Handler) delete(w http.ResponseWriter, r *http.Request) {
 
 	err := h.svc.Delete(ctx, id)
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
+		httpx.WriteError(w, r, err)
 		return
 	}
 
@@ -88,15 +85,13 @@ func (h *Handler) update(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	id := r.PathValue("id")
 
-	err := json.NewDecoder(r.Body).Decode(&req)
-	if err != nil {
-		http.Error(w, "Invalid JSON", http.StatusBadRequest)
+	if !httpx.Decode(w, r, &req) {
 		return
 	}
 
 	user, err := h.svc.Update(ctx, id, req)
 	if err != nil {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
+		httpx.WriteError(w, r, err)
 		return
 	}
 	httpx.JSON(w, http.StatusOK, user)
