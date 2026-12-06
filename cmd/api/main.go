@@ -2,54 +2,53 @@ package main
 
 import (
 	"context"
+	"errors"
+	"fmt"
 	"log"
 	"net/http"
+	"os"
 	"time"
 
-	"github.com/prathibha97/ecommerce-api/internal/order"
-	"github.com/prathibha97/ecommerce-api/internal/product"
-	"github.com/prathibha97/ecommerce-api/internal/user"
+	"github.com/joho/godotenv"
+	"github.com/prathibha97/ecommerce-api/internal/platform/database"
 )
 
 func main() {
-
-	ctx := context.Background()
-
-	userRepo := user.NewMemoryRepository()
-	userSvc := user.NewService(userRepo)
-	userHandler := user.NewHandler(userSvc)
-
-	productRepo := product.NewMemoryRepository()
-	productSvc := product.NewService(productRepo)
-	productHandler := product.NewHandler(productSvc)
-
-	orderRepo := order.NewMemoryRepository()
-	orderSvc := order.NewService(orderRepo, productRepo, userRepo)
-	orderHandler := order.NewHandler(orderSvc)
-
-	mux := http.NewServeMux()
-
-	userHandler.RegisterRoutes(mux)
-	orderHandler.RegisterRoutes(mux)
-	productHandler.RegisterRoutes(mux)
-
-	if err := product.Seed(ctx, productRepo); err != nil {
+	if err := run(); err != nil {
 		log.Fatal(err)
 	}
+}
 
-	if err := user.Seed(ctx, userRepo); err != nil {
-		log.Fatal(err)
+func run() error {
+
+	err := godotenv.Load()
+	if err != nil {
+		log.Println("No .env file found, relying on system environment variables")
 	}
+
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	pool, err := database.Open(ctx, os.Getenv("DATABASE_URL"))
+	cancel()
+
+	if err != nil {
+		return err
+	}
+	defer pool.Close()
+
+	handler, err := newHandler(context.Background())
 
 	svr := &http.Server{
 		Addr:              ":8080",
-		Handler:           mux,
+		Handler:           handler,
 		ReadHeaderTimeout: 5 * time.Second,
 	}
 
-	log.Println("Server is listening")
+	log.Println("Server is listening on %s", svr.Addr)
 
-	if err := svr.ListenAndServe(); err != nil {
-		log.Fatal("Server failed to start", "error", err)
+	if err := svr.ListenAndServe(); err != nil &&
+		!errors.Is(err, http.ErrServerClosed) {
+		return fmt.Errorf("serve HTTP: %w", err)
 	}
+
+	return nil
 }
