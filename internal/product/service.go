@@ -38,3 +38,5 @@ func (s *Service) Create(ctx context.Context, p Product) (Product,error) {
 	}
 	return p, nil
 }
+
+// func(s *Service) 
