@@ -6,8 +6,10 @@ import (
 )
 
 var (
-	ErrNotFound       = errors.New("order not found")
-	ErrUserIdRequired = errors.New("userId is required")
+	ErrNotFound        = errors.New("order not found")
+	ErrProductNotFound = errors.New("product not found")
+	ErrUserIdRequired  = errors.New("userId is required")
+	ErrItemsRequired	 = errors.New("items are required")
 )
 
 type Status string
@@ -15,10 +17,11 @@ type Status string
 const StuatusPending Status = "pending"
 
 type Order struct {
-	ID        string    `json:"id"`
-	UserID    string    `json:"userId"`
-	Status    Status    `json:"status"`
-	Createdat time.Time `json:"createdAt"`
+	ID        string      `json:"id"`
+	UserID    string      `json:"userId"`
+	Status    Status      `json:"status"`
+	Items     []OrderItem `json:"items"`
+	CreatedAt time.Time   `json:"createdAt"`
 }
 
 type OrderItemInput struct {
@@ -32,3 +35,11 @@ type OrderCreatePayload struct {
 	Items  []OrderItemInput `json:"items"`
 }
 
+type OrderItem struct {
+	ID         string    `json:"id"`
+	ProductId  string    `json:"productId"`
+	OrderId    string    `json:"orderId"`
+	PriceCents int       `json:"price"`
+	Quantity  int    `json:"quantity"`
+	CreatedAt  time.Time `json:"createdAt"`
+}
