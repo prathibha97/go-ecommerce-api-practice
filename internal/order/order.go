@@ -1,7 +1,7 @@
 package order
 
 import (
-	"github.com/prathibha97/ecommerce-api/internal/apperror"
+	"github.com/prathibha97/go-ecommerce-api-practice/internal/apperror"
 	"time"
 )
 

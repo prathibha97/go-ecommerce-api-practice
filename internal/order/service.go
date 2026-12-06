@@ -8,8 +8,8 @@ import (
 	"time"
 	"uuid"
 
-	"github.com/prathibha97/ecommerce-api/internal/product"
-	"github.com/prathibha97/ecommerce-api/internal/user"
+	"github.com/prathibha97/go-ecommerce-api-practice/internal/product"
+	"github.com/prathibha97/go-ecommerce-api-practice/internal/user"
 )
 
 type Service struct {

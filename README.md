@@ -1,6 +1,6 @@
-# Ecommerce API
+# Go Ecommerce API Practice
 
-A small Go HTTP API for managing users, products, and orders. It uses `net/http`, a handler–service–repository structure, and in-memory storage.
+A practice project for learning how to build a Go HTTP API for users, products, and orders. It uses `net/http`, a handler–service–repository structure, and in-memory storage.
 
 Users and products are seeded at startup. Orders start empty. Restarting the server clears changes and restores the seed data.
 
@@ -8,9 +8,11 @@ Users and products are seeded at startup. Orders start empty. Restarting the ser
 
 Use Go 1.27.2 or newer, as specified in `go.mod`.
 
-From the project root:
+Clone the repository and start the API:
 
 ```sh
+git clone https://github.com/prathibha97/go-ecommerce-api-practice.git
+cd go-ecommerce-api-practice
 go run ./cmd/api
 ```
 
