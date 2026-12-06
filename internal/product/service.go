@@ -3,6 +3,7 @@ package product
 import (
 	"context"
 	"fmt"
+	"strings"
 	"uuid"
 )
 
@@ -24,7 +25,10 @@ func (s *Service) ByID(ctx context.Context, id string) (Product, error) {
 	return s.repo.ByID(ctx, id)
 }
 
-func (s *Service) Create(ctx context.Context, p Product) (Product,error) {
+func (s *Service) Create(ctx context.Context, p Product) (Product, error) {
+	if strings.TrimSpace(p.Name) == "" || p.PriceCents < 0 || p.Stock < 0 {
+		return Product{}, ErrInvalidProduct
+	}
 	newProductId := uuid.New().String()
 	newProduct := Product{
 		ID:         newProductId,
@@ -34,9 +38,9 @@ func (s *Service) Create(ctx context.Context, p Product) (Product,error) {
 	}
 	p, err := s.repo.Create(ctx, newProduct)
 	if err != nil {
-		return Product{},fmt.Errorf("create product: %w", err)
+		return Product{}, fmt.Errorf("create product: %w", err)
 	}
 	return p, nil
 }
 
-// func(s *Service) 
+// func(s *Service)

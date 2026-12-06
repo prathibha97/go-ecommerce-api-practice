@@ -3,6 +3,7 @@ package user
 import (
 	"context"
 	"fmt"
+	"strings"
 	"uuid"
 )
 
@@ -22,7 +23,7 @@ func (s *Service) Get(ctx context.Context, id string) (User, error) {
 
 func (s *Service) Create(ctx context.Context, payload CreateUserRequest) (User, error) {
 
-	if string(payload.Name) == "" {
+	if strings.TrimSpace(payload.Name) == "" {
 		return User{}, ErrNameRequired
 	}
 	// add new user
@@ -47,13 +48,13 @@ func (s *Service) Delete(ctx context.Context, id string) error {
 }
 
 func (s *Service) Update(ctx context.Context, id string, payload UpdateUserRequest) (User, error) {
-	if string(payload.Name) == "" {
+	if strings.TrimSpace(payload.Name) == "" {
 		return User{}, ErrNameRequired
 	}
 
 	updatedUser, err := s.repo.Update(ctx, id, payload)
 	if err != nil {
-		return User{}, fmt.Errorf("create user: %w", err)
+		return User{}, fmt.Errorf("update user: %w", err)
 	}
 
 	return updatedUser, nil

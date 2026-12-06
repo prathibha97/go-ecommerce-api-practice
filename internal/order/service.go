@@ -56,7 +56,6 @@ func (s *Service) Create(ctx context.Context, payload OrderCreatePayload) (Order
 	quantities := make(map[string]int)
 
 	for _, item := range payload.Items {
-
 		if item.Quantity <= 0 {
 			return Order{}, ErrInvalidQuantity
 		}
