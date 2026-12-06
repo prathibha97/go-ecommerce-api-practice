@@ -1,10 +1,10 @@
 package user
 
-import "errors"
+import "github.com/prathibha97/ecommerce-api/internal/apperror"
 
 var (
-	ErrNotFound = errors.New("user not found")
-	ErrNameRequired = errors.New("name is required")
+	ErrNotFound     = apperror.New(apperror.NotFound, "user not found")
+	ErrNameRequired = apperror.New(apperror.Invalid, "name is required")
 )
 
 type User struct {
@@ -13,5 +13,9 @@ type User struct {
 }
 
 type CreateUserRequest struct {
+	Name string `json:"name"`
+}
+
+type UpdateUserRequest struct {
 	Name string `json:"name"`
 }
