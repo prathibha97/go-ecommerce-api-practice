@@ -53,8 +53,14 @@ func (s *Service) Create(ctx context.Context, payload OrderCreatePayload) (Order
 
 	items := []OrderItem{}
 	newOrderId := uuid.New().String()
+	quantities := make(map[string]int)
 
 	for _, item := range payload.Items {
+
+		if item.Quantity <= 0 {
+			return Order{}, ErrInvalidQuantity
+		}
+
 		// Check if the product already exists in the items slice
 		index := slices.IndexFunc(items, func(existing OrderItem) bool {
 			return existing.ProductId == item.ProductId
@@ -63,6 +69,7 @@ func (s *Service) Create(ctx context.Context, payload OrderCreatePayload) (Order
 		// If the product already exists, update the quantity instead of adding a new item
 		if index != -1 {
 			items[index].Quantity += item.Quantity
+			quantities[items[index].ProductId] += item.Quantity
 			continue
 		}
 
@@ -81,6 +88,12 @@ func (s *Service) Create(ctx context.Context, payload OrderCreatePayload) (Order
 			PriceCents: p.PriceCents,
 			CreatedAt:  time.Now().UTC(),
 		})
+		quantities[p.ID] += item.Quantity
+	}
+
+	// Prepare a map of product IDs to their total quantities for stock deduction
+	if err := s.products.TakeStock(ctx, quantities); err != nil {
+		return Order{}, err
 	}
 
 	newOrder := Order{

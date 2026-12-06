@@ -10,6 +10,7 @@ var (
 	ErrProductNotFound = errors.New("product not found")
 	ErrUserIdRequired  = errors.New("userId is required")
 	ErrItemsRequired	 = errors.New("items are required")
+	ErrInvalidQuantity	= errors.New("quantity must be greater than 0")
 )
 
 type Status string

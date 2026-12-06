@@ -47,3 +47,29 @@ func (r *MemoryRepository) Create(ctx context.Context, p Product) (Product, erro
 	r.products[p.ID] = p
 	return p, nil
 }
+
+func (r *MemoryRepository) TakeStock(ctx context.Context, quantities map[string]int) error {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+
+	for id, q := range quantities {
+		p, ok := r.products[id]
+		if !ok {
+			return ErrProductNotFound
+		}
+
+		if p.Stock < q {
+			return ErrOutOfStock
+		}
+
+	}
+
+	for id, q := range quantities {
+		p := r.products[id]
+
+		p.Stock -= q       // Deduct the stock
+		r.products[id] = p // Update the product in the map
+	}
+
+	return nil
+}
