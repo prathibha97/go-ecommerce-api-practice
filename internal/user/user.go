@@ -1,6 +1,6 @@
 package user
 
-import "github.com/prathibha97/ecommerce-api/internal/apperror"
+import "github.com/prathibha97/go-ecommerce-api-practice/internal/apperror"
 
 var (
 	ErrNotFound     = apperror.New(apperror.NotFound, "user not found")

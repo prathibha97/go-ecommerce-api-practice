@@ -3,7 +3,7 @@ package order
 import (
 	"net/http"
 
-	"github.com/prathibha97/ecommerce-api/internal/platform/httpx"
+	"github.com/prathibha97/go-ecommerce-api-practice/internal/platform/httpx"
 )
 
 type Handler struct {

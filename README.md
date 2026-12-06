@@ -1,6 +1,8 @@
-# Ecommerce API
+# Go Ecommerce API Practice
 
-A small Go HTTP API for managing users, products, and orders. It uses `net/http`, a handler–service–repository structure, and in-memory storage.
+A hands-on Go refresher: an ecommerce API for users, products, and orders, built with `net/http`, a handler–service–repository structure, and in-memory storage.
+
+After spending time with agentic coding workflows, I wanted to shake off the rust and get back into writing and reasoning through Go code directly. This project revisits API design, validation, error handling, and stock management through a deliberately small implementation.
 
 Users and products are seeded at startup. Orders start empty. Restarting the server clears changes and restores the seed data.
 
@@ -8,9 +10,11 @@ Users and products are seeded at startup. Orders start empty. Restarting the ser
 
 Use Go 1.27.2 or newer, as specified in `go.mod`.
 
-From the project root:
+Clone the repository and start the API:
 
 ```sh
+git clone https://github.com/prathibha97/go-ecommerce-api-practice.git
+cd go-ecommerce-api-practice
 go run ./cmd/api
 ```
 
@@ -176,4 +180,4 @@ There are currently no automated test files. `go test ./...` checks that the pac
 
 ## Current scope
 
-This is a local learning API with volatile storage. Authentication, payments, persistence, order cancellation, and CORS support are not implemented. Stock deduction and order storage are separate operations rather than a transaction.
+The scope is deliberately small, with in-memory storage to keep the focus on the Go implementation. Authentication, payments, persistence, order cancellation, and CORS support are not implemented. Stock deduction and order storage are separate operations rather than a transaction.

@@ -3,7 +3,7 @@ package httpx
 import (
 	"encoding/json"
 	"errors"
-	"github.com/prathibha97/ecommerce-api/internal/apperror"
+	"github.com/prathibha97/go-ecommerce-api-practice/internal/apperror"
 	"io"
 	"log/slog"
 	"net/http"
